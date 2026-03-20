@@ -15,6 +15,11 @@ import {
 import { ThemeToggle } from './theme-toggle';
 import { useAuthStore } from '@/stores/auth-store';
 
+const isLocalDev =
+  process.env.NODE_ENV === 'development' ||
+  (typeof process.env.NEXT_PUBLIC_API_URL === 'string' &&
+    process.env.NEXT_PUBLIC_API_URL.includes('localhost'));
+
 export function Header() {
   const router = useRouter();
   const { user, logout } = useAuthStore();
@@ -30,6 +35,11 @@ export function Header() {
         <div className="mr-4 flex">
           <Link href="/dashboard" className="mr-6 flex items-center space-x-2">
             <span className="font-bold text-xl">Improbix</span>
+            {isLocalDev && (
+              <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300 dark:border-amber-700">
+                本地調試
+              </span>
+            )}
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
             <Link
